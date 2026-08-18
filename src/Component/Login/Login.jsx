@@ -39,7 +39,6 @@ export default function Login({ setUserData }) {
       );
 
       if (data.length > 0) {
-        // User موجود
         localStorage.setItem("userData", JSON.stringify(data[0]));
         setUserData(data[0]);
         navigate("/");

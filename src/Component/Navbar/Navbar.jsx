@@ -1,89 +1,111 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
+import './Navbar.css'
 
 export default function Navbar({ userData, logOut }) {
   return (
-    <>
-      <nav className="navbar navbar-expand-lg bg-dark navbar-dark">
-        <div className="container-fluid">
-          <h5 className="navbar-brand mt-1">LandShows</h5>
+    <nav className="navbar navbar-expand-lg navbar-dark custom-navbar">
+      <div className="container-fluid">
 
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
+        <NavLink to="/" className="navbar-brand">
+          LandShows
+        </NavLink>
 
-          <div className="collapse navbar-collapse" id="navbarSupportedContent">
-            {userData ? (
-              <ul className="navbar-nav w-100 d-flex justify-content-between align-items-center">
-                {/* 👈 اليسار */}
-                <div className="d-flex gap-3">
-                  <li className="nav-item">
-                    <Link className="nav-link" to="/">
-                      Home
-                    </Link>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" to="about">
-                      About
-                    </Link>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" to="movies">
-                      Movies
-                    </Link>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" to="profile">
-                      Profile
-                    </Link>
-                  </li>
-                </div>
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-                {/* 👉 اليمين */}
-                <div className="d-flex align-items-center gap-3">
-                  <Link className="nav-link text-info" to="profile">
-                    Welcome {userData.first_name}
-                  </Link>
-                  <span
-                    onClick={logOut}
-                    className="nav-link text-danger"
-                    style={{ cursor: "pointer" }}
-                  >
-                    Logout
-                  </span>
-                    <i className="fab fa-facebook"></i>
-                    <i className="fab fa-instagram"></i>
-                    <i className="fab fa-twitter"></i>
-                    <i className="fab fa-spotify"></i>
-                    <i className="fab fa-youtube"></i>
-                </div>
-              </ul>
-            ) : (
-              <ul className="navbar-nav ms-auto d-flex align-items-center gap-3">
-                <i className="fab fa-facebook"></i>
-                <i className="fab fa-instagram"></i>
-                <i className="fab fa-twitter"></i>
-                <i className="fab fa-spotify"></i>
-                <i className="fab fa-youtube"></i>
-                <Link className="nav-link" to="register">
-                  Register
-                </Link>
-                <Link className="nav-link" to="login">
-                  Login
-                </Link>
-              </ul>
-            )}
+        <div
+          className="collapse navbar-collapse"
+          id="navbarContent"
+        >
+
+          <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
+
+            <li className="nav-item">
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active-link' : 'nav-link'
+                }
+              >
+                Home
+              </NavLink>
+            </li>
+
+            <li className="nav-item">
+              <NavLink
+                to="/movies"
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active-link' : 'nav-link'
+                }
+              >
+                Movies
+              </NavLink>
+            </li>
+
+            <li className="nav-item">
+              <NavLink
+                to="/tvShows"
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active-link' : 'nav-link'
+                }
+              >
+                TV Shows
+              </NavLink>
+            </li>
+
+            <li className="nav-item">
+              <NavLink
+                to="/search"
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active-link' : 'nav-link'
+                }
+              >
+                <i className="fa-solid fa-magnifying-glass me-1"></i>
+                Search
+              </NavLink>
+            </li>
+
+            <li className="nav-item">
+              <NavLink
+                to="/favMovies"
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active-link' : 'nav-link'
+                }
+              >
+                <i className="fa-solid fa-heart me-1"></i>
+                Favorites
+              </NavLink>
+            </li>
+
+            <li className="nav-item">
+              <NavLink
+                to="/about"
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active-link' : 'nav-link'
+                }
+              >
+                About
+              </NavLink>
+            </li>
+
+          </ul>
+
+          <div className="navbar-social">
+            <i className="fab fa-facebook"></i>
+            <i className="fab fa-instagram"></i>
+            <i className="fab fa-github"></i>
           </div>
+
         </div>
-      </nav>
-    </>
-  );
+      </div>
+    </nav>
+  )
 }

@@ -1,42 +1,110 @@
-import './App.css';
+import "./App.css";
+
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Layout from './Component/Layout/Layout';
-import Home from './Component/Home/Home';
-import About from './Component/About/About';
-import Login from './Component/Login/Login';
-import Register from './Component/Register/Register';
-import Profile from './Component/Profile/Profile';
-import Movies from './Component/Movies/Movies';
-import NotFound from './Component/NotFound/NotFound';
-import MovieDetails from './Component/MovieDetails/MovieDetails';
-import { useState, useEffect } from 'react';
-import ProtectedRoute from './Component/ProtectedRoute/ProtectedRoute';
+
+import { useState } from "react";
+
+import Layout from "./Component/Layout/Layout";
+import Home from "./Component/Home/Home";
+import About from "./Component/About/About";
+import Movies from "./Component/Movies/Movies";
+import NotFound from "./Component/NotFound/NotFound";
+import MovieDetails from "./Component/MovieDetails/MovieDetails";
+import FavMovies from "./Component/FavMovies/FavMovies";
+import TvShows from "./Component/TvShows/TvShows";
+import Search from './Component/Search/Search'
 
 export default function App() {
+  const [favorites, setFavorites] = useState([]);
 
-  const [userData, setUserData] = useState(null);
+  function addToFav(movie) {
+    if (!movie || !movie.id) return;
 
-  // ✅ تحميل بيانات المستخدم من localStorage عند refresh الصفحة
-  useEffect(() => {
-    const storedUser = localStorage.getItem("userData");
-    if (storedUser) {
-      setUserData(JSON.parse(storedUser));
-    }
-  }, []);
+    setFavorites((prev) => {
+      if (prev.find((m) => m && m.id === movie.id)) {
+        return prev;
+      }
+
+      return [...prev, movie];
+    });
+  }
+
+  function removeFromFav(id) {
+    if (!id) return;
+
+    setFavorites((prev) => prev.filter((m) => m && m.id !== id));
+  }
 
   const routers = createBrowserRouter([
     {
-      path: '/',
-      element: <Layout userData={userData} setUserData={setUserData} />,
+      path: "/",
+      element: <Layout />,
       errorElement: <NotFound />,
+
       children: [
-        { index: true, element: <ProtectedRoute setUserData={setUserData} userData={userData}><Home/></ProtectedRoute>  },
-        { path: 'about', element:<ProtectedRoute setUserData={setUserData} userData={userData}><About /></ProtectedRoute>  },
-        { path: 'movies', element:<ProtectedRoute setUserData={setUserData} userData={userData}><Movies /></ProtectedRoute>  },
-        { path: 'login', element: <Login setUserData={setUserData} /> },
-        { path: 'register', element: <Register /> },
-        { path: 'profile', element:<ProtectedRoute setUserData={setUserData} userData={userData}> userData ? <Profile userData={userData} /> : <Login setUserData={setUserData} /></ProtectedRoute>  },
-        { path: 'movieDetails/:media_type/:id', element: <MovieDetails /> },
+        {
+          index: true,
+          element: (
+            <Home
+              addToFav={addToFav}
+              removeFromFav={removeFromFav}
+              favorites={favorites}
+            />
+          ),
+        },
+        {
+          path: "tvShows",
+          element: (
+            <TvShows
+              addToFav={addToFav}
+              removeFromFav={removeFromFav}
+              favorites={favorites}
+            />
+          ),
+        },
+        
+        {
+  path: 'search',
+  element: (
+    <Search
+      addToFav={addToFav}
+      removeFromFav={removeFromFav}
+      favorites={favorites}
+    />
+  ),
+},
+
+        {
+          path: "about",
+          element: <About />,
+        },
+
+        {
+          path: "movies",
+          element: (
+            <Movies
+              addToFav={addToFav}
+              removeFromFav={removeFromFav}
+              favorites={favorites}
+            />
+          ),
+        },
+
+        {
+          path: "favMovies",
+          element: (
+            <FavMovies
+              addToFav={addToFav}
+              removeFromFav={removeFromFav}
+              favorites={favorites}
+            />
+          ),
+        },
+
+        {
+          path: "movieDetails/:media_type/:id",
+          element: <MovieDetails />,
+        },
       ],
     },
   ]);
