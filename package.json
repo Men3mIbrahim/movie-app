@@ -28,7 +28,7 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
-  "homepage": "git remote add origin git@github.com:Men3mIbrahim/movie-app.git",
+
   "eslintConfig": {
     "extends": [
       "react-app",
